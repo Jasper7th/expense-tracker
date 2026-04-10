@@ -1,0 +1,20 @@
+<div class="card h-100" [class.border-danger]="isHighExpense()">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-start mb-2">
+      <h5 class="card-title mb-0">{{ expense.title }}</h5>
+      <span class="fw-bold">{{ expense.amount | currency }}</span>
+    </div>
+
+    <p class="mb-3">
+      Category:
+      <span [style.color]="getCategoryColor()" class="fw-semibold">
+        {{ expense.category }}
+      </span>
+    </p>
+
+    <button class="btn btn-sm btn-danger" (click)="onDelete()">Delete</button>
+    <div class="d-flex gap-2">
+      <button class="btn btn-sm btn-warning" (click)="onEdit()">Edit</button>
+    </div>
+  </div>
+</div>
